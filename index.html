@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drone Landscape</title>
+
+  <style>
+    /*=======GLOBAL RESET======*/
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #000;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /*=====HEADER======*/
+    .header {
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .logo img {
+      height: 60px;
+      border-radius: 50%;
+      transition: transform 0.4s ease;
+    }
+
+    .logo img:hover {
+      transform: rotate(10deg) scale(1.1);
+    }
+    .logo-text {
+  font-size: 1.5rem;            /* Text size */
+  font-weight: 600;             /* Makes text bold */
+  color: aqua;                  /* Text color */
+  text-transform: uppercase;    /* Makes all letters uppercase */
+  letter-spacing: 1.8px;          /* Adds space between letters */
+  text-shadow: 2px 2px 5px blueviolet;  /* Glowing text effect */
+  transition: transform 0.4s ease, color 0.3s ease; /* Smooth animation for hover */
+}
+
+.logo-text:hover {
+  transform: scale(1.1);        /* Slight zoom effect */
+  color: #c2dd84;               /* Brighter blue on hover */
+}
+
+    .nav-menu ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      letter-spacing: 1px;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .nav-menu a:hover {
+      color: aqua;
+      transform: translateY(-4px);
+    }
+
+    .btn {
+      background: linear-gradient(45deg, #00c3ff, #0047ff);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: 0.4s;
+    }
+
+    .btn:hover {
+      background: linear-gradient(45deg, #0047ff, #00c3ff);
+      transform: scale(1.05);
+    }
+
+    /*=====HERO SECTION======*/
+    .hero-container {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Background Image */
+    .background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(227, 228, 226, 0.5), black),
+        url('https://i.pinimg.com/originals/fe/48/3d/fe483d844637d59326a8a44108325dae.gif') center/cover no-repeat;
+      animation: fadeInout 12s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    @keyframes fadeInout {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 1; }
+    }
+
+    /* Background Video */
+      .background video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      opacity: 0.85;
+    }
+    
+
+    /* Content Overlay */
+    .content-overlay {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 80%;
+      width: 100%;
+      padding: 80px 20px;
+    }
+
+    .text-sequence {
+      position: relative;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .text-item {
+      position: absolute;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: textSequence 9s infinite;
+      width: 100%;
+    }
+
+    .text-item:nth-child(1) { animation-delay: 0s; }
+    .text-item:nth-child(2) { animation-delay: 3s; }
+    .text-item:nth-child(3) { animation-delay: 6s; }
+
+    @keyframes textSequence {
+      0%, 22% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+      }
+      33%, 55% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      66%, 100% {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.9);
+      }
+    }
+
+    .main-title {
+      font-size: 4rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+      text-shadow: 3px 3px 10px blueviolet;
+    }
+
+    .highlight {
+      color: aqua;
+      text-shadow: 3px 3px 10px rgb(176, 236, 120);
+    }
+
+    .subtitle {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-shadow: 3px 3px 8px green;
+      margin: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <img src="https://cdn.pixabay.com/photo/2024/12/15/09/49/logo-9268408_1280.jpg" alt="Explore Logo" />
+        <span class="logo-text">Explore</span>
+      </div>
+
+      <nav class="nav-menu" aria-label="Primary">
+        <ul>
+          <li><a href="#">HOME</a></li>
+          <li><a href="#">ABOUT US</a></li>
+          <li><a href="#">DESTINATION</a></li>
+          <li><a href="#">TRIP PACKAGES</a></li>
+          <li><a href="#">CONTACT US</a></li>
+        </ul>
+      </nav>
+
+      <div class="contact-button">
+        <a class="btn" href="#">Get in Touch</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero-container">
+    <div class="background"></div>
+
+    <div class="content-overlay">
+      <div class="text-sequence">
+        <h1 class="text-item main-title">Explore the <span class="highlight">Skies</span></h1>
+        <h1 class="text-item main-title">Capture the <span class="highlight">Beauty</span></h1>
+        <h1 class="text-item main-title">Discover <span class="highlight">Freedom</span></h1>
+      </div>
+      <p class="subtitle">Experience stunning drone landscapes like never before.Chase the clouds and unveil the beauty hidden above the world.</p>
+    </div>
+  </section>
+
+</body>
+</html>
